@@ -12,6 +12,8 @@ echo "=== Running tests with coverage ==="
 
 # First, run tests with coverage profile generation
 echo "Running go test with coverage..."
+# shortcut: works around golang/go#78204 (fixed after Go 1.27); drop when the orb moves to Go 1.28.
+GOFLAGS='-mod=vendor' go tool covdata help >/dev/null 2>&1 || true
 GOFLAGS='-mod=vendor' go test -coverprofile=cover.out -v ./...
 GO_TEST_EXIT_CODE=$?
 echo "Go test exit code: $GO_TEST_EXIT_CODE"

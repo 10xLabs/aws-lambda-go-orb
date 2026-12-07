@@ -3,6 +3,8 @@
 echo "=== Running coverage check ==="
 echo "Minimum coverage required: ${MINIMUM_COVERAGE}%"
 
+# shortcut: works around golang/go#78204 (fixed after Go 1.27); drop when the orb moves to Go 1.28.
+GOFLAGS='-mod=vendor' go tool covdata help >/dev/null 2>&1 || true
 TEST_OUTPUT=$(GOFLAGS='-mod=vendor' go test -cover ./... 2>&1)
 GO_TEST_EXIT_CODE=$?
 echo "$TEST_OUTPUT"
